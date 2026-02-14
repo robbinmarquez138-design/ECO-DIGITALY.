@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Eco-Vigía Digital | PSM Ciudad Ojeda</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.28/jspdf.plugin.autotable.min.js"></script>
+</head>
+<body>
+
+    <div id="preloader">
+        <div class="text-center">
+            <img src="logo-eco.jpg" class="expanding-logo" alt="Logo" style="width: 150px; border-radius: 50%;">
+            <h2 class="text-white fw-bold mt-4">ECO-VIGÍA DIGITAL</h2>
+            <div class="spinner-border text-warning mt-2"></div>
+        </div>
+    </div>
+
+    <div id="logo-fondo-marca">
+        <img src="logo-eco.jpg" alt="Marca de Agua">
+    </div>
+
+    <header class="header-psm py-2 bg-white shadow-sm">
+        <div class="container-fluid px-lg-5 d-flex align-items-center justify-content-between">
+            <div class="d-flex align-items-center">
+                <img src="logo-marino.jpg" alt="Logo PSM" style="height: 50px;" class="me-2">
+                <div class="border-start ps-2 border-4 border-success-custom">
+                    <h6 class="mb-0 fw-bold text-dark sm-text">POLITÉCNICO "SANTIAGO MARIÑO"</h6>
+                    <p class="mb-0 x-small text-muted fw-bold">Ingeniería de Sistemas - Ciudad Ojeda</p>
+                </div>
+            </div>
+            <div class="d-none d-lg-block">
+                <span class="badge rounded-pill px-4 py-2 bg-warning-custom text-dark fw-bold shadow-sm">PROYECTO AMBIENTAL 2026</span>
+            </div>
+        </div>
+    </header>
+
+    <nav class="navbar navbar-expand-lg navbar-dark main-nav sticky-top shadow-lg">
+        <div class="container-fluid px-lg-5">
+            <a class="navbar-brand fw-bold" href="#" onclick="showSection('inicio')">
+                <i class="bi bi-shield-fill-check text-warning"></i> ECO-VIGÍA <span class="text-warning">DIGITAL</span>
+            </a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <i class="bi bi-list fs-1 text-white"></i>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto fw-bold gap-lg-3 text-center">
+                    <li class="nav-item"><a class="nav-link" href="#" onclick="showSection('inicio')">INICIO</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#" onclick="showSection('nosotros')">NOSOTROS</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#" onclick="showSection('noticias')">NOTICIAS</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#" onclick="showSection('jovenes')">JÓVENES</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#" onclick="showSection('programacion')">ASEO</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#" onclick="showSection('reportes')">MURO</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#" onclick="showSection('estadisticas')">ESTADÍSTICAS</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#" onclick="showSection('legal')">LEGAL</a></li>
+                </ul>
+                <button class="btn btn-warning-custom ms-lg-4 fw-bold rounded-pill px-4 shadow pulse-animation" data-bs-toggle="modal" data-bs-target="#modalDenuncia">
+                    <i class="bi bi-megaphone-fill"></i> DENUNCIAR
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container-fluid px-3 px-lg-5 py-4 position-relative" style="z-index: 2;">
+        
+        <section id="inicio" class="content-section">
+            <div class="hero-card shadow-lg rounded-5 overflow-hidden position-relative mb-5">
+                <img src="MURAL.jpg" class="hero-img" alt="Mural">
+                <div class="hero-overlay d-flex align-items-center p-4 p-lg-5">
+                    <div class="text-white col-lg-8">
+                        <h1 class="display-3 fw-extrabold mb-2">Ciudad Ojeda <span class="text-warning-custom">Verde</span></h1>
+                        <p class="fs-4 fw-light mb-4">Ingeniería para la vigilancia y control ambiental comunitario.</p>
+                        <button class="btn btn-warning-custom btn-lg fw-bold rounded-pill px-5 shadow" data-bs-toggle="modal" data-bs-target="#modalDenuncia">REPORTAR AHORA</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row mb-5 g-4">
+                <div class="col-md-6">
+                    <div class="card h-100 border-0 shadow-sm rounded-4 p-4 border-start border-5 border-success-custom bg-white">
+                        <h3 class="fw-bold mb-3 text-success-custom"><i class="bi bi-rocket-takeoff"></i> Misión</h3>
+                        <p class="text-muted fs-5">Empoderar a los ciudadanos de Lagunillas mediante herramientas digitales innovadoras para el reporte y gestión de incidencias ambientales.</p>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card h-100 border-0 shadow-sm rounded-4 p-4 border-start border-5 border-warning-custom bg-white">
+                        <h3 class="fw-bold mb-3 text-warning-custom"><i class="bi bi-eye"></i> Visión</h3>
+                        <p class="text-muted fs-5">Ser el sistema de referencia tecnológica para el monitoreo preventivo y la sostenibilidad del ecosistema urbano local.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card border-0 shadow-lg rounded-5 overflow-hidden bg-success-custom text-white mb-5">
+                <div class="row g-0">
+                    <div class="col-md-4">
+                        <img src="RINCON.jpg" class="img-fluid h-100 object-fit-cover" alt="Conciencia">
+                    </div>
+                    <div class="col-md-8 p-4 p-lg-5 d-flex align-items-center">
+                        <div>
+                            <h2 class="fw-bold mb-3"><i class="bi bi-heart-pulse-fill"></i> Rincón de la Conciencia</h2>
+                            <p class="fs-4 italic fw-light">"La basura que tiras hoy no desaparece, solo cambia de lugar y termina dañando el hogar de tus hijos. Una ciudad limpia no es la que más se barre, sino la que menos se ensucia."</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="nosotros" class="content-section d-none">
+            <h2 class="fw-bold text-center mb-5 display-4">Nuestro <span class="text-success-custom">Equipo</span></h2>
+            <div class="row g-4 mb-5">
+                <div class="col-md-4 text-center"><div class="ratio ratio-16x9 bg-dark rounded-4 overflow-hidden shadow-sm"><video controls><source src="terruno.mp4" type="video/mp4"></video></div><h6 class="mt-2 fw-bold text-success-custom">MI TERRUÑO</h6></div>
+                <div class="col-md-4 text-center"><div class="ratio ratio-16x9 bg-dark rounded-4 overflow-hidden shadow-sm"><video controls><source src="vertedero.mp4" type="video/mp4"></video></div><h6 class="mt-2 fw-bold text-success-custom">VERTEDERO MUNICIPAL</h6></div>
+                <div class="col-md-4 text-center"><div class="ratio ratio-16x9 bg-dark rounded-4 overflow-hidden shadow-sm"><video controls><source src="camiones.mp4" type="video/mp4"></video></div><h6 class="mt-2 fw-bold text-success-custom">UNIDADES DE RECOLECCIÓN</h6></div>
+            </div>
+            <div class="row text-center bg-white-transparent p-4 rounded-5 shadow-sm g-3">
+                <div class="col-6 col-md-3"><div><i class="bi bi-person-badge-fill text-success-custom fs-1"></i><h6 class="fw-bold mb-1">Maria Marquez</h6><span class="badge-cedula">V-32.090.702</span></div></div>
+                <div class="col-6 col-md-3"><div><i class="bi bi-person-badge-fill text-success-custom fs-1"></i><h6 class="fw-bold mb-1">Allan Parra</h6><span class="badge-cedula">V-30.816.149</span></div></div>
+                <div class="col-6 col-md-3"><div><i class="bi bi-person-badge-fill text-success-custom fs-1"></i><h6 class="fw-bold mb-1">Diego Acevedo</h6><span class="badge-cedula">V-31.444.261</span></div></div>
+                <div class="col-6 col-md-3"><div><i class="bi bi-person-badge-fill text-success-custom fs-1"></i><h6 class="fw-bold mb-1">Carlos Zambrano</h6><span class="badge-cedula">V-31.452.830</span></div></div>
+            </div>
+        </section>
+
+        <section id="programacion" class="content-section d-none">
+            <div class="bg-white-transparent p-4 rounded-5 shadow-sm text-center">
+                <h2 class="fw-bold mb-4 text-success-custom">Cronograma de Aseo por Parroquias</h2>
+                <div id="rutasGrid" class="row g-3"></div>
+            </div>
+        </section>
+
+        <section id="legal" class="content-section d-none">
+            <div class="card border-0 shadow rounded-5 p-4 p-md-5 bg-white-transparent">
+                <h2 class="fw-bold text-success-custom text-center mb-4">Marco Legal Ambiental de Venezuela</h2>
+                <div class="row g-4 text-start">
+                    <div class="col-md-6">
+                        <div class="legal-box p-3 border-start border-5 border-success bg-light h-100">
+                            <h5 class="fw-bold">1. CRBV - Art. 127</h5>
+                            <p class="small text-muted">Es un derecho y un deber de cada generación proteger y mantener el ambiente para el beneficio de sí misma y del mundo futuro.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="legal-box p-3 border-start border-5 border-success bg-light h-100">
+                            <h5 class="fw-bold">2. Ley Orgánica del Ambiente - Art. 1</h5>
+                            <p class="small text-muted">Establece las disposiciones y los principios rectores para la gestión del ambiente, en el marco del desarrollo sustentable.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="legal-box p-3 border-start border-5 border-danger bg-light h-100">
+                            <h5 class="fw-bold">3. Ley Penal del Ambiente - Art. 1</h5>
+                            <p class="small text-muted">Tipifica como delitos los hechos atentatorios contra los recursos naturales y el ambiente e imponer las sanciones penales.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="legal-box p-3 border-start border-5 border-success bg-light h-100">
+                            <h5 class="fw-bold">4. Ley de Gestión de Basura - Art. 2</h5>
+                            <p class="small text-muted">Regula la gestión integral de los residuos y desechos sólidos a fin de prevenir riesgos a la salud y al ambiente.</p>
+                        </div>
+                    </div>
+                </div>
+                <img src="LEYES2.jpg" class="img-fluid rounded-4 mt-5 shadow mx-auto d-block" style="max-height: 300px;">
+            </div>
+        </section>
+
+        <section id="reportes" class="content-section d-none">
+            <h2 class="fw-bold mb-4 text-success-custom">Muro de Incidencias Comunitarias</h2>
+            <div id="muroGrid" class="row g-4"></div>
+        </section>
+
+        <section id="estadisticas" class="content-section d-none">
+            <h2 class="fw-bold text-center mb-4 text-success-custom">Análisis de Reportes</h2>
+            <div class="row justify-content-center">
+                <div class="col-md-8 card p-4 shadow-lg rounded-5 bg-white-transparent">
+                    <canvas id="graficoDenuncias"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <section id="noticias" class="content-section d-none">
+            <h2 class="fw-bold mb-4 text-center">Eco-Noticias <span class="text-success-custom">Zulia</span></h2>
+            <div class="row g-4" id="newsGrid"></div>
+        </section>
+
+        <section id="jovenes" class="content-section d-none">
+            <h2 class="fw-bold text-center mb-4 text-success-custom">Voluntariado Juvenil</h2>
+            <div class="card border-0 shadow-lg rounded-5 p-4 mb-5 bg-white-transparent">
+                <form id="formVoluntario">
+                    <div class="row g-3">
+                        <div class="col-md-6"><input type="text" id="vNombre" class="form-control rounded-pill py-2" placeholder="Nombre completo" required></div>
+                        <div class="col-md-6"><input type="number" id="vEdad" class="form-control rounded-pill py-2" placeholder="Edad" required></div>
+                        <div class="col-md-6"><input type="tel" id="vTelefono" class="form-control rounded-pill py-2" placeholder="Teléfono" required></div>
+                        <div class="col-md-6">
+                            <select id="vParroquia" class="form-select rounded-pill py-2" required>
+                                <option value="" disabled selected>Seleccione Parroquia</option>
+                                <option value="P. Alonso de Ojeda">P. Alonso de Ojeda</option>
+                                <option value="P. Libertad">P. Libertad</option>
+                                <option value="P. Venezuela">P. Venezuela</option>
+                                <option value="P. Paraute">P. Paraute</option>
+                                <option value="P. El Danto">P. El Danto</option>
+                            </select>
+                        </div>
+                        <div class="col-12 mt-4"><button type="submit" class="btn btn-success-custom btn-lg w-100 rounded-pill fw-bold">REGISTRARME</button></div>
+                    </div>
+                </form>
+            </div>
+            <div class="card border-0 shadow-lg rounded-5 overflow-hidden bg-white-transparent">
+                <div class="table-responsive">
+                    <table class="table table-hover mb-0">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>Nombre</th>
+                                <th>Edad</th>
+                                <th>Tlf</th>
+                                <th>Parroquia</th>
+                                <th>Acción</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tablaVoluntarios"></tbody>
+                    </table>
+                </div>
+                <button onclick="descargarPDFVoluntarios()" class="btn btn-danger m-3 fw-bold rounded-pill"><i class="bi bi-file-earmark-pdf"></i> DESCARGAR PDF</button>
+            </div>
+        </section>
+
+    </main>
+
+    <div class="modal fade" id="modalDenuncia" tabindex="-1">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content border-0 rounded-5 overflow-hidden">
+                <div class="modal-header bg-dark text-white border-0 py-3"><h5 class="modal-title fw-bold mx-auto">GENERAR REPORTE AMBIENTAL</h5></div>
+                <div class="modal-body p-4">
+                    <form id="formDenuncia">
+                        <div class="row g-3">
+                            <div class="col-md-6"><input type="text" id="nombre" class="form-control rounded-pill" placeholder="Nombre completo" required></div>
+                            <div class="col-md-6"><input type="text" id="cedula" class="form-control rounded-pill" placeholder="Cédula" required></div>
+                            <div class="col-12">
+                                <label class="fw-bold small text-success-custom mb-1">LOCALIZACIÓN DEL EVENTO:</label>
+                                <div class="rounded-4 overflow-hidden mb-2 shadow-sm" style="height: 250px; border: 2px solid #008767;">
+                                    <iframe id="mapaGoogle" width="100%" height="100%" frameborder="0" src="https://maps.google.com/maps?q=Ciudad%20Ojeda&t=&z=13&ie=UTF8&iwloc=&output=embed"></iframe>
+                                </div>
+                                <input type="text" id="ubicacion" class="form-control rounded-pill" placeholder="Escriba el sector o calle para buscar en el mapa" required>
+                            </div>
+                            <div class="col-12 text-center">
+                                <div class="btn-group w-100">
+                                    <input type="radio" class="btn-check" name="tipo" id="q1" value="Quema" checked>
+                                    <label class="btn btn-outline-success py-3" for="q1">🔥 QUEMA</label>
+                                    <input type="radio" class="btn-check" name="tipo" id="q2" value="Basura">
+                                    <label class="btn btn-outline-success py-3" for="q2">🗑️ BASURA</label>
+                                    <input type="radio" class="btn-check" name="tipo" id="q3" value="Agua">
+                                    <label class="btn btn-outline-success py-3" for="q3">💧 AGUA</label>
+                                </div>
+                            </div>
+                            <div class="col-12" id="campoDinamico"></div>
+                            <div class="col-12"><input type="file" id="fotoArchivo" class="form-control rounded-4" accept="image/*" required></div>
+                            <div class="col-12 mt-3"><button type="submit" class="btn btn-success-custom btn-lg w-100 rounded-pill fw-bold">ENVIAR REPORTE</button></div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <a href="https://wa.me/584246008937" class="btn-whatsapp shadow-lg" target="_blank"><i class="bi bi-whatsapp"></i></a>
+
+    <footer class="bg-dark text-white py-4 mt-5 text-center">
+        <p class="mb-0 opacity-75">Eco-Vigía Digital © 2026 - PSM Ciudad Ojeda</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
